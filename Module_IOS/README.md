@@ -1,56 +1,53 @@
-# Module_IOS — Shadowrocket / Surge (style)
+# Module_IOS — Shadowrocket
 
-Repository chứa cấu hình module (`.sgmodule`), profile đầy đủ (`.conf`), script (`js/`) và trang `index.html` để copy link cài đặt nhanh.
+Repo GitHub: [Quang-Linh512/locketgold](https://github.com/Quang-Linh512/locketgold)
+
+## Link raw — copy dán vào Shadowrocket
+
+Mở **Shadowrocket** → tab **Cấu hình** → **+** → dán **một** URL dưới đây (toàn bộ một dòng).
+
+| Dùng cho | URL raw |
+|----------|---------|
+| **Module All-in-One** (khuyến nghị) | `https://raw.githubusercontent.com/Quang-Linh512/locketgold/refs/heads/main/Module_IOS/All_In_One.sgmodule` |
+| **Profile đầy đủ** `.conf` | `https://raw.githubusercontent.com/Quang-Linh512/locketgold/refs/heads/main/Module_IOS/All_In_One.conf` |
+| **Chỉ Locket** (module nhỏ) | `https://raw.githubusercontent.com/Quang-Linh512/locketgold/refs/heads/main/Module_IOS/modules/Locket_duyvinh09.sgmodule` |
+| Mẫu `shadowrocket_basic.conf` | `https://raw.githubusercontent.com/Quang-Linh512/locketgold/refs/heads/main/Module_IOS/shadowrocket_basic.conf` |
+
+**Mở nhanh (1 chạm):** trong trình duyệt iPhone mở file [`index.html`](./index.html) đã host hoặc mở repo trên GitHub và dùng nút copy trong trang tĩnh nếu bạn deploy `index.html`.
+
+Sau khi import: **Nhà** → bật VPN. Đảm bảo đã bật **MITM / chứng chỉ tin cậy** nếu dùng script HTTPS.
+
+---
 
 ## Cấu trúc thư mục
 
 | Đường dẫn | Mô tả |
 |-----------|--------|
-| `All_In_One.sgmodule` | Module gộp — import vào Shadowrocket (tab **Cấu hình** → **+** → dán URL **raw**). |
-| `All_In_One.conf` | Profile đầy đủ kèm `[General]` — dùng khi cần file cấu hình hoàn chỉnh thay vì chỉ module. |
-| `shadowrocket_basic.conf` | Mẫu Shadowrocket; `update-url` trỏ tới bản **raw** trên GitHub để cập nhật tự động đúng định dạng. |
-| `modules/*.sgmodule` | Module lẻ (Locket, BeautyPlus, Camera360, …). |
-| `js/` | Script `script-path` được trỏ từ các dòng `[Script]`. |
-| `assets/` | Ví dụ: `locket.mobileconfig`. |
+| `All_In_One.sgmodule` | Module gộp — import bằng URL raw ở bảng trên. |
+| `All_In_One.conf` | Profile có `[General]` + script; import như cấu hình đầy đủ. |
+| `shadowrocket_basic.conf` | Mẫu Shadowrocket; `update-url` trỏ bản raw trên repo này. |
+| `modules/*.sgmodule` | Module lẻ. |
+| `js/` | Script được `script-path` trỏ tới cùng repo (`.../locketgold/.../Module_IOS/js/...`). |
+| `assets/` | Ảnh, `locket.mobileconfig`, v.v. |
 
-**Lưu ý URL:** Khi thêm cấu hình từ GitHub, luôn dùng link **raw** (vd: `https://raw.githubusercontent.com/.../refs/heads/main/...`), không dùng trang `github.com/.../blob/...` — ứng dụng cần nội dung text thuần, không phải HTML.
+**Lưu ý URL:** Luôn dùng `raw.githubusercontent.com/.../refs/heads/main/...`, **không** dùng trang `github.com/.../blob/...`.
 
-## Cài đặt nhanh (Shadowrocket)
+## `.conf` và `.sgmodule`
 
-1. Cài **Shadowrocket** từ App Store (khu vực hỗ trợ ứng dụng).
-2. Cài **chứng chỉ MITM** và bật tin cậy (Cài đặt → Giới thiệu về máy này → chứng chỉ CA). Nhiều rule script chỉ chạy khi giải mã HTTPS hợp lệ.
-3. Tab **Cấu hình** → **+** → dán một trong các link raw:
-   - [Locket module](https://raw.githubusercontent.com/duyvinh09/Module_IOS/refs/heads/main/modules/Locket_duyvinh09.sgmodule)
-   - [All In One module](https://raw.githubusercontent.com/duyvinh09/Module_IOS/refs/heads/main/All_In_One.sgmodule)
-4. Tab **Nhà** → bật kết nối.
-
-## Khác biệt `.conf` và `.sgmodule`
-
-- **`.conf`**: có thể gồm `[General]`, `[Proxy]`, `[Rule]` đầy đủ; phù hợp làm profile chính.
-- **`.sgmodule`**: thường chỉ thêm `[Rule]` / `[Script]` / `[MITM]` / … để gộp vào cấu hình hiện có; `hostname = %APPEND%, ...` giữ hostname MITM cũ và nối thêm domain mới.
-
-## `.sgmodule` nhỏ — chuẩn MITM
-
-Trong các file dưới `modules/`, dòng MITM dùng dạng:
-
-```text
-hostname = %APPEND%, example.com
-```
-
-(`%APPEND%` và hostname đầu tiên phải có **dấu phẩy** ở giữa để khớp cách Surge/Shadowrocket gộp cấu hình.)
+- **`.conf`**: thường là profile chính (có `[General]`, rule, script…).
+- **`.sgmodule`**: gói thêm rule/script/MITM; `hostname = %APPEND%, ...` để nối domain MITM với cấu hình hiện có.
 
 ## Xử lý sự cố
 
 | Hiện tượng | Gợi ý |
 |------------|--------|
-| Import báo lỗi hoặc nội dung lạ | Kiểm tra lại URL — phải là **raw**, không phải trang blob GitHub. |
-| Script không chạy | Bật MITM, cài và **tin cậy** chứng chỉ; kiểm tra domain nằm trong `hostname` của `[MITM]`. |
-| Cấu hình cũ tự cập nhật sai | `update-url` trong `.conf` phải trỏ tới file `.conf` **raw** trên GitHub. |
+| Import lỗi / ra HTML | URL phải là **raw**, kiểm tra đúng repo và nhánh `main`. |
+| Script không chạy | Bật MITM và **tin cậy** chứng chỉ CA trong Cài đặt iOS. |
+| Sửa local nhưng iPhone vẫn cũ | `git push` lên GitHub; trên Shadowrocket kéo làm mới / tải lại cấu hình. |
 
 ## Ghi chú bảo mật
 
-- Chỉ đăng nhập Apple ID **trong App Store** nếu bạn dùng tài khoản thứ ba để tải app; tránh đăng nhập iCloud/“Cài đặt” bằng tài khoản dùng chung.
-- Bật MITM nghĩa là proxy có thể xem lưu lượng HTTPS của domain được khai báo; chỉ dùng cấu hình từ nguồn bạn tin tưởng.
+Chỉ tin cấu hình từ nguồn bạn kiểm soát. MITM có thể đọc HTTPS cho domain đã khai báo.
 
 ---
 
